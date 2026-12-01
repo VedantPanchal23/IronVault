@@ -1,0 +1,19 @@
+{
+  "name": "@ironvault/core",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@ironvault/i18n": "*"
+  },
+  "devDependencies": {
+    "vitest": "^4.1.12"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./*": "./src/*"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "ironvault",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:api": "node --disable-warning=ExperimentalWarning --watch apps/api/src/index.js",
+    "dev:web": "npm --workspace=apps/web run dev",
+    "build": "npm --workspace=apps/web run build",
+    "test:core": "npm --workspace=packages/core run test",
+    "test:api": "npm --workspace=apps/api run test",
+    "test:web": "npm --workspace=apps/web run test",
+    "test:mcp": "npm --workspace=apps/mcp run test",
+    "test": "npm run test:core && npm run test:api && npm run test:web && npm run test:mcp",
+    "catalogue:build": "node scripts/build-catalogue.mjs",
+    "catalogue:check": "node scripts/build-catalogue.mjs --check",
+    "check:locales": "node scripts/check-locales.mjs",
+    "typecheck": "node -e \"import('node:fs').then(async fs => { const cp = await import('node:child_process'); const path = await import('node:path'); const files = []; for (const dir of ['packages/core/src','apps/api/src','apps/mcp/src','scripts']) { for (const f of fs.readdirSync(dir, { recursive: true })) { if (String(f).endsWith('.js') || String(f).endsWith('.mjs')) files.push(path.join(dir, String(f))); } } for (const f of files) { const r = cp.spawnSync(process.execPath, ['--check', f]); if (r.status !== 0) { console.error(f, r.stderr.toString()); process.exit(1); } } console.log('Syntax check OK:', files.length, 'files'); })\""
+  }
+}

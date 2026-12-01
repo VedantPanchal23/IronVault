@@ -1,0 +1,124 @@
+:root {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #121215;
+  --surface-2: #1b1b20;
+  --surface-3: #26262e;
+  --ink: #f5f5f7;
+  --ink-2: #a8a8b3;
+  --ink-3: #8c8c96;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.16);
+
+  /* Brand & Accent defaults (Volt Lime) */
+  --acc: #a3e635;
+  --acc-2: #84cc16;
+  --on-acc: #0c0e12;
+  --acc-ink: #a3e635;
+  --acc-soft: color-mix(in srgb, var(--acc) 16%, transparent);
+  --acc-line: color-mix(in srgb, var(--acc) 38%, transparent);
+  --knob-ring: rgba(0, 0, 0, 0.25);
+
+  /* Semantic tokens */
+  --ok: #30d158;
+  --ok-soft: rgba(48, 209, 88, 0.16);
+  --ok-ink: #4ade80;
+  --warn: #ff9f0a;
+  --warn-soft: rgba(255, 159, 10, 0.16);
+  --warn-ink: #fbbf24;
+  --danger: #ff453a;
+  --danger-soft: rgba(255, 69, 58, 0.16);
+  --danger-ink: #ff6961;
+  --info: #0a84ff;
+  --info-soft: rgba(10, 132, 255, 0.16);
+  --info-ink: #60a5fa;
+
+  /* Fluid Type Scale (max <= 2.2x min) */
+  --text-xs: clamp(0.72rem, 0.69rem + 0.12vw, 0.78rem);
+  --text-sm: clamp(0.82rem, 0.79rem + 0.14vw, 0.88rem);
+  --text-base: clamp(0.94rem, 0.91rem + 0.15vw, 1rem);
+  --text-lg: clamp(1.08rem, 1.02rem + 0.28vw, 1.25rem);
+  --text-xl: clamp(1.32rem, 1.18rem + 0.65vw, 1.65rem);
+  --text-2xl: clamp(1.65rem, 1.38rem + 1.15vw, 2.25rem);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Radii & Spacing */
+  --radius-xs: 8px;
+  --radius-sm: 11px;
+  --radius-md: 15px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-pop: 0 18px 48px rgba(0, 0, 0, 0.65);
+
+  --conn: 0px;
+  --rail-w: 244px;
+  --tab-h: 64px;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f2f2f7;
+  --surface: #ffffff;
+  --surface-2: #eaeaf0;
+  --surface-3: #dcdcde;
+  --ink: #111114;
+  --ink-2: #484850;
+  --ink-3: #5d5d66;
+  --line: rgba(0, 0, 0, 0.08);
+  --line-strong: rgba(0, 0, 0, 0.16);
+
+  --acc: #84cc16;
+  --acc-2: #65a30d;
+  --on-acc: #0c0e12;
+  --acc-ink: #4a7a0e;
+
+  --ok: #16a34a;
+  --ok-soft: rgba(22, 163, 74, 0.13);
+  --ok-ink: #15803d;
+  --warn: #d97706;
+  --warn-soft: rgba(217, 119, 6, 0.14);
+  --warn-ink: #92400e;
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.12);
+  --danger-ink: #b91c1c;
+  --info: #0284c7;
+  --info-soft: rgba(2, 132, 199, 0.12);
+  --info-ink: #0369a1;
+
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06), 0 6px 18px rgba(15, 23, 42, 0.04);
+  --shadow-pop: 0 20px 50px rgba(15, 23, 42, 0.18);
+}
+
+/* Accent presets matching @ironvault/core ACCENTS & ACCENT_INK */
+:root[data-accent="brand"]  { --acc: #a3e635; --acc-2: #84cc16; --on-acc: #0c0e12; --acc-ink: #a3e635; }
+:root[data-accent="lime"]   { --acc: #30d158; --acc-2: #248a3d; --on-acc: #000000; --acc-ink: #30d158; }
+:root[data-accent="sky"]    { --acc: #0a84ff; --acc-2: #0060df; --on-acc: #ffffff; --acc-ink: #389bff; }
+:root[data-accent="orange"] { --acc: #ff9f0a; --acc-2: #c97300; --on-acc: #000000; --acc-ink: #ff9f0a; }
+:root[data-accent="violet"] { --acc: #bf5af2; --acc-2: #9333ea; --on-acc: #ffffff; --acc-ink: #cf7af8; }
+:root[data-accent="pink"]   { --acc: #ff375f; --acc-2: #d70036; --on-acc: #ffffff; --acc-ink: #ff5c7c; }
+:root[data-accent="red"]    { --acc: #ff453a; --acc-2: #d70015; --on-acc: #ffffff; --acc-ink: #ff6259; }
+:root[data-accent="teal"]   { --acc: #40c8e0; --acc-2: #008ca8; --on-acc: #000000; --acc-ink: #40c8e0; }
+:root[data-accent="gold"]   { --acc: #ffd60a; --acc-2: #ca8a04; --on-acc: #000000; --acc-ink: #ffd60a; }
+
+:root[data-theme="light"][data-accent="brand"]  { --acc: #84cc16; --acc-2: #65a30d; --acc-ink: #4a7a0e; }
+:root[data-theme="light"][data-accent="lime"]   { --acc-ink: #1a7f37; }
+:root[data-theme="light"][data-accent="sky"]    { --acc-ink: #0062cc; }
+:root[data-theme="light"][data-accent="orange"] { --acc-ink: #a85200; }
+:root[data-theme="light"][data-accent="violet"] { --acc-ink: #8944ab; }
+:root[data-theme="light"][data-accent="pink"]   { --acc-ink: #d70036; }
+:root[data-theme="light"][data-accent="red"]    { --acc-ink: #d70015; }
+:root[data-theme="light"][data-accent="teal"]   { --acc-ink: #0071a4; }
+:root[data-theme="light"][data-accent="gold"]   { --acc-ink: #8f5e00; }
+
+@supports not (color: color-mix(in srgb, red 50%, blue)) {
+  :root {
+    --acc-soft: rgba(163, 230, 53, 0.16);
+    --acc-line: rgba(163, 230, 53, 0.38);
+  }
+}

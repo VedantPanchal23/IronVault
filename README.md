@@ -1,198 +1,52 @@
-<p align="center">
-  <h1 align="center">⚔️ FITFORGE</h1>
-  <p align="center"><strong>Discipline is not a choice. It is the architecture.</strong></p>
-  <p align="center">
-    <img src="https://img.shields.io/badge/React_Native-0.81-61DAFB?style=for-the-badge&logo=react&logoColor=white" alt="React Native" />
-    <img src="https://img.shields.io/badge/Expo-54-000020?style=for-the-badge&logo=expo&logoColor=white" alt="Expo" />
-    <img src="https://img.shields.io/badge/Platform-Android_%7C_iOS-green?style=for-the-badge" alt="Platform" />
-    <img src="https://img.shields.io/badge/Status-In_Development-red?style=for-the-badge" alt="Status" />
-  </p>
-</p>
+# IronVault
 
----
+Self-hosted and offline-first strength ledger, routine planner, body-tracking analytics, and social training hub built for **Desktop Web**, **iOS Safari PWA**, and **Android (Capacitor 8 APK)**.
 
-## 🧠 What is FITFORGE?
+## Download Android APK (No Android Studio Needed)
+GitHub Actions ([android-apk.yml](.github/workflows/android-apk.yml)) automatically builds the Android app cleanly from `apps/web/android` on every push to `main`:
+1. Open **[Releases (`latest-apk`)](https://github.com/VedantPanchal23/IronVault/releases/tag/latest-apk)** (or download `ironvault-android-apk` from the **Actions** tab).
+2. Download and install **`IronVault-latest.apk`** on Android.
+3. Choose **Use locally** for 100% offline phone tracking with zero server required — and optionally paste your personal free Google Gemini / Groq API keys in **Settings -> AI Coach Provider**.
 
-FITFORGE is a **militaristic discipline-enforcement fitness system** — not a gentle fitness tracker. It is built on the principle that **execution is the only currency**, motivation is irrelevant, and the system **never adapts downward**.
+## Stack & Workspaces
+- `packages/core/` (`@ironvault/core`) — Shared pure domain engine: 5,632 compiled exercises (6,554 JSON entries), 11 progression policies (Linear, Double, Greyskull, Steady, Triple, Undulating, Density, Skill Ladder, Time, Off, **5/3/1 Wave**), e1RM ensemble & 7 formulas, Structural Balance (Poliquin, Thibaudeau, ATG), Strength Standards, DOTS/Wilks/IPF GL/Navy BF calculators, Year-in-Review Wrapped, Warm-up ramps, Equipment & Plate math, and field-level conflict-free sync merge (`mergeStates`).
+- `packages/i18n/` (`@ironvault/i18n`) — 27 selectable UI languages (25 synchronized locale packs × 5,829 keys + `de-CH` transform + RTL support for `ar`/`fa`) and dynamic localized exercise instructions.
+- `apps/api/` (`@ironvault/api`) — Node 22 HTTP server + **SQLite (WAL)** (`ironvault.db`) + real-time **SSE** sync (`/api/events`) + WebAuthn Passkeys + Password auth + Invite codes + QR device pairing + Web Push VAPID notifications + Friends Pulse & Shared Routines + Hashed Media storage + Server/BYO AI Coach + iCalendar `.ics` export.
+- `apps/web/` (`@ironvault/web`) — React 19 + Vite 8 + Zustand 5 + `localStorage`/IndexedDB offline store + Adaptive Desktop Split / Mobile PWA shell + synced Capacitor Android workspace (`apps/web/android`).
+- `apps/mcp/` (`@ironvault/mcp`) — Model Context Protocol server (`@ironvault/mcp`) exposing 9 tools (`get_profile`, `search_exercises`, `get_routines`, `preview_session`, `get_recent_workouts`, `get_muscle_recovery`, `log_workout`, `save_routine`, `log_bodyweight`).
 
-The project contains two React Native (Expo) applications:
-
-| App | Purpose |
-|-----|---------|
-| **`mobile/`** | The full-spectrum Personal Fitness Tracker (PFT) super app |
-| **`FORGEBORN/`** | The discipline-first rewrite — obligation engine at its core |
-
----
-
-## 🏗️ Architecture
-
-```
-PFT/
-├── 📜 Doctrine & Specs
-│   ├── FITFORGE_DISCIPLINE_MANIFESTO.md    # The 7 Laws
-│   ├── DISCIPLINE_KERNEL_v0.1.md           # Core technical spec
-│   ├── ACTION_LOCK_SYSTEM_v0.1.md          # UI lock mechanism
-│   └── EXECUTION_PRESSURE_ESCALATION_v0.1.md
-│
-├── 📱 mobile/                # Full PFT Super App
-│   └── src/
-│       ├── core/
-│       │   ├── engines/      # 20 computation engines
-│       │   ├── models/       # 12 data models
-│       │   ├── validators/   # 3 input validators
-│       │   └── utils/
-│       ├── data/             # Food, exercise & supplement databases
-│       ├── database/         # SQLite persistence
-│       ├── kernel/           # ActionLock, ObligationGuard
-│       ├── screens/          # 30 screens
-│       ├── services/         # 11 services
-│       ├── components/       # Reusable UI components
-│       ├── navigation/       # App routing
-│       └── theme/            # Design system
-│
-├── ⚔️ FORGEBORN/             # Discipline-First Rewrite
-│   └── src/
-│       ├── store/            # Zustand + MMKV persistence
-│       │   ├── obligationStore.js
-│       │   └── commitmentStore.js
-│       └── ui/
-│           ├── screens/      # CreedScreen, MainScreen, LockScreen, CreateObligationScreen
-│           └── theme/        # Colors, typography, spacing
-│
-└── 🧪 __tests__/            # Unit & integration tests
-```
-
----
-
-## ⚙️ Mobile App — Engine Layer
-
-The PFT core contains **20 specialized engines** that power every calculation:
-
-| Engine | Responsibility |
-|--------|---------------|
-| `BodyEngine` | Body composition & BMI calculations |
-| `NutritionEngine` | Macro/calorie planning |
-| `WorkoutEngine` | Exercise programming & volume tracking |
-| `AdaptiveTDEE` | Adaptive Total Daily Energy Expenditure |
-| `MicronutrientEngine` | Vitamin & mineral tracking |
-| `PlateauEngine` | Plateau detection & breakthrough protocols |
-| `MenstrualCycleEngine` | Cycle-aware training adjustments |
-| `LifestyleEngine` | Sleep, stress & recovery factors |
-| `LooksmaxingEngine` | Appearance optimization tracking |
-| `LifeAdvisorEngine` | Holistic life recommendations |
-| `InsightsEngine` | Data-driven progress insights |
-| `AdaptationEngine` | Progressive overload management |
-| `SupplementTimingEngine` | Supplement scheduling |
-| `HolisticWorkoutPlanner` | Full-body program design |
-| `TrainingStyleEngine` | Training methodology selection |
-| `WorkoutGuidanceEngine` | Form & technique guidance |
-| `MealScheduler` | Meal timing optimization |
-| `IntakeAnalyzerEngine` | Nutritional intake analysis |
-| `HealthConditionFilter` | Health-aware exercise filtering |
-| `ContextModes` | Context-aware behavior switching |
-
----
-
-## ⚔️ FORGEBORN — The Discipline Engine
-
-FORGEBORN strips everything down to what matters: **obligations and execution**.
-
-### The Flow
-```
-┌─────────────┐    ┌─────────────┐    ┌──────────────┐    ┌────────────┐
-│  CREED      │───▶│  MAIN       │───▶│  CREATE      │───▶│  LOCK      │
-│  SCREEN     │    │  SCREEN     │    │  OBLIGATION  │    │  SCREEN    │
-│             │    │             │    │              │    │            │
-│ Accept the  │    │ View        │    │ Schedule     │    │ EXECUTE    │
-│ commitment  │    │ obligations │    │ workout/task │    │ or FAIL    │
-│ (permanent) │    │ & debt      │    │              │    │ (no escape)│
-└─────────────┘    └─────────────┘    └──────────────┘    └────────────┘
-```
-
-### Obligation Lifecycle
-```
-CREATED → BINDING (24h before) → BOUND (due) → EXECUTED ✅ | FAILED ❌
-```
-
-### The 7 Laws
-
-1. **Execution is the only currency** — intentions hold zero value
-2. **The schedule is sovereign** — no negotiation
-3. **Missed work compounds** — debt is never forgiven
-4. **Adaptation is upward only** — difficulty never decreases
-5. **No negotiation during execution** — complete or log failure
-6. **Rest is prescribed, not requested** — unscheduled rest = avoidance
-7. **Streaks are irrelevant** — standards are permanent
-
----
-
-## 🛠️ Tech Stack
-
-| Layer | Technology |
-|-------|-----------|
-| **Framework** | React Native 0.81 + Expo 54 |
-| **State (FORGEBORN)** | Zustand + MMKV |
-| **Database (Mobile)** | expo-sqlite |
-| **Navigation** | React Navigation 7 |
-| **Animations** | React Native Reanimated 4 |
-| **Charts** | Victory Native, react-native-chart-kit |
-| **Graphics** | @shopify/react-native-skia |
-| **Fonts** | Inter, Space Grotesk (Google Fonts) |
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js 18+
-- Expo CLI (`npm install -g expo-cli`)
-- Android/iOS emulator or Expo Go
-
-### Run the Mobile App
+## Quick Start (Local Development)
 ```bash
-cd mobile
 npm install
-npx expo start
+npm run catalogue:check
+npm run dev:api   # http://127.0.0.1:3000
+npm run dev:web   # http://localhost:5173
 ```
 
-### Run FORGEBORN
+## Quick Start (Docker Compose)
 ```bash
-cd FORGEBORN
-npm install
-npx expo start
+cp .env.example .env
+docker compose up -d --build
+# Open http://localhost:8080
 ```
 
----
+Key environment variables (`.env` / `docker-compose.yml`):
+- `ORIGIN`, `RP_ID` — Server URL & WebAuthn Relying Party ID (HTTPS required for passkeys & push outside `localhost`).
+- `PASSWORD_LOGIN=1`, `INVITE_ONLY=0`, `FIRST_USER_ADMIN=1` — Onboarding & server admin settings.
+- `COACH_PROVIDER`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `COACH_API_KEY`, `COACH_MODEL`, `OLLAMA_BASE_URL` — Optional shared AI Coach config (`gemini`, `openrouter`, `compatible`, `openai`, `anthropic`). Friends can also plug their own free key privately on their device via **Settings -> AI Coach Provider** (works even in Guest/mobile mode for browser-supported providers).
+- `VAPID_SUBJECT` — Optional Web Push VAPID contact (`mailto:...` or HTTPS origin).
 
-## 📜 Foundational Documents
-
-| Document | Description |
-|----------|-------------|
-| [Discipline Manifesto](FITFORGE_DISCIPLINE_MANIFESTO.md) | The behavioral architecture & 7 Laws |
-| [Discipline Kernel v0.1](DISCIPLINE_KERNEL_v0.1.md) | User, Obligation, ExecutionLog, Consequence Engine specs |
-| [Action Lock System v0.1](ACTION_LOCK_SYSTEM_v0.1.md) | UI lock mechanism — escape prevention & persistence |
-| [Pressure Escalation v0.1](EXECUTION_PRESSURE_ESCALATION_v0.1.md) | Escalating pressure protocols for non-execution |
-
----
-
-## 🧪 Testing
-
+## Verification Commands
 ```bash
-# From root
-node __tests__/engines/         # Engine tests
-node __tests__/integration/     # Integration tests
-node mobile/core-validation.js  # Core validation
-node mobile/test_validation.js  # Test validation
+npm run check:locales
+node scripts/validate-catalogue.mjs
+npm run catalogue:check
+npm run typecheck
+npm run test
+npm run build
+npm --workspace=apps/web run build:mobile
 ```
 
----
-
-## 📄 License
-
-This project is proprietary. All rights reserved.
-
----
-
-<p align="center">
-  <strong>There is no tomorrow. I do not lose. I execute.</strong>
-</p>
+## Connecting Claude / MCP Client
+1. Sign in -> **Settings -> MCP & API Tokens** -> create a token (`ivt_...`).
+2. Configure your MCP host with `command: "node"`, `args: ["apps/mcp/src/index.js"]`, `env: { "IRONVAULT_URL": "http://localhost:8080", "IRONVAULT_TOKEN": "ivt_..." }`.

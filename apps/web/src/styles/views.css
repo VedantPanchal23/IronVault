@@ -1,0 +1,356 @@
+/* IronVault View Styles */
+
+/* Week Strip & Home Cards */
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.week-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 4px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: var(--text-xs);
+  color: var(--ink-2);
+}
+
+.week-day.today {
+  border-color: var(--acc-line);
+  background: var(--acc-soft);
+  color: var(--acc-ink);
+}
+
+.week-day.selected {
+  outline: 2px solid var(--acc-ink);
+  outline-offset: -1px;
+}
+
+.week-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+
+.hero-session {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--acc-line);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--acc) 10%, var(--surface)) 0%, var(--surface) 65%);
+}
+
+/* Routine Cards with Color Stripe */
+.routine-card {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.routine-stripe {
+  width: 5px;
+  flex-shrink: 0;
+  background: var(--acc);
+}
+
+.routine-body {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 15px;
+}
+
+/* Workout Matrix & Set Rows */
+.ex-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.ex-card.superset {
+  border-inline-start: 4px solid var(--info);
+}
+
+.ex-card.compact .ex-head {
+  padding: 9px 12px;
+}
+
+.ex-card.compact .set-grid {
+  padding: 3px 10px;
+}
+
+.ex-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.set-grid {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 74px 70px 44px 42px;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+}
+
+@media (max-width: 480px) {
+  .set-grid {
+    grid-template-columns: 28px minmax(0, 1fr) 64px 60px 38px 38px;
+    gap: 4px;
+    padding: 6px 8px;
+  }
+}
+
+.set-grid.hdr {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding-top: 8px;
+  padding-bottom: 4px;
+}
+
+.set-row {
+  border-radius: var(--radius-xs);
+  transition: background 0.12s ease;
+}
+
+.set-row.done {
+  background: color-mix(in srgb, var(--ok) 11%, transparent);
+}
+
+.set-row.warmup {
+  opacity: 0.85;
+}
+
+.set-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+
+.set-num.tag-w { background: var(--warn-soft); color: var(--warn-ink); }
+.set-num.tag-d { background: var(--info-soft); color: var(--info-ink); }
+.set-num.tag-f { background: var(--danger-soft); color: var(--danger-ink); }
+
+.set-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 6px;
+  text-align: center;
+  border-radius: var(--radius-xs);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+
+.set-input:focus {
+  outline: none;
+  border-color: var(--acc-ink);
+  background: var(--surface);
+}
+
+.set-check {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-xs);
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink-3);
+}
+
+.set-check.checked {
+  background: var(--ok);
+  border-color: transparent;
+  color: #000000;
+}
+
+.set-prev {
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Plate Visualizer */
+.sleeve-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.sleeve-bar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 52px;
+  padding-inline: 6px;
+  position: relative;
+}
+
+.sleeve-bar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 6px;
+  transform: translateY(-50%);
+  background: #71717a;
+  border-radius: 3px;
+  z-index: 0;
+}
+
+.sleeve-collar {
+  position: relative;
+  z-index: 1;
+  width: 8px;
+  height: 22px;
+  border-radius: 2px;
+  background: #a1a1aa;
+}
+
+.sleeve-plate {
+  position: relative;
+  z-index: 1;
+  border-radius: 3px;
+  display: grid;
+  place-items: center;
+  font-size: 9px;
+  font-weight: 800;
+  color: #000000;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.28);
+}
+
+/* Body Map */
+.bodymap-wrap {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.bodymap-svg {
+  width: 100%;
+  max-height: 280px;
+  display: block;
+}
+
+/* Heatmap Grid */
+.heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.heatmap-cell {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: var(--surface-2);
+}
+
+/* Catalogue container grid */
+.catalogue-box {
+  container-type: inline-size;
+}
+
+.catalogue-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@container (min-width: 560px) {
+  .catalogue-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Coach Chat */
+.chat-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-msg {
+  max-width: 86%;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  white-space: pre-wrap;
+}
+
+.chat-msg.user {
+  align-self: flex-end;
+  background: var(--acc);
+  color: var(--on-acc);
+  font-weight: 600;
+}
+
+.chat-msg.assistant {
+  align-self: flex-start;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+/* Settings group list */
+.pref-group {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.pref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pref-row:last-child {
+  border-bottom: none;
+}
+
+.swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  display: grid;
+  place-items: center;
+}
+
+.swatch.active {
+  border-color: var(--ink);
+  transform: scale(1.08);
+}

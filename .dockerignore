@@ -1,0 +1,11 @@
+node_modules
+.git
+Backup
+coverage
+*.db
+*.db-wal
+*.db-shm
+.env
+apps/web/dist
+apps/web/android
+apps/web/ios

@@ -1,0 +1,74 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK 36 & accept licenses
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Install dependencies & sync Capacitor web assets
+        run: |
+          npm install --no-audit --no-fund
+          npm run check:locales
+          npm --workspace=apps/web run build:mobile
+
+      - name: Compile Android Debug APK
+        working-directory: apps/web/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Stage release APK binary
+        run: |
+          cp apps/web/android/app/build/outputs/apk/debug/app-debug.apk apps/web/android/app/build/outputs/apk/debug/IronVault-latest.apk
+
+      - name: Upload APK Workflow Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ironvault-android-apk
+          path: apps/web/android/app/build/outputs/apk/debug/IronVault-latest.apk
+          retention-days: 90
+
+      - name: Publish APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            TAG="${GITHUB_REF_NAME}"
+          else
+            TAG="latest-apk"
+          fi
+          APK="apps/web/android/app/build/outputs/apk/debug/IronVault-latest.apk"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+          else
+            gh release create "$TAG" "$APK" \
+              --title "IronVault Android APK (Latest)" \
+              --notes "Automated Android build from main. Download IronVault-latest.apk, install on Android, tap Use locally for 100% offline use, and paste personal Gemini/Groq API keys in Settings."
+          fi

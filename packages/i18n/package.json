@@ -1,0 +1,14 @@
+{
+  "name": "@ironvault/i18n",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./catalogue-langs": "./src/catalogue-langs.js",
+    "./locales/*": "./src/locales/*.js",
+    "./instr/*": "./src/instr/*.js",
+    "./exercise-names/*": "./src/exercise-names/*.js",
+    "./exercise-desc/*": "./src/exercise-desc/*.js"
+  }
+}

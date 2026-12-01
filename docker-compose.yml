@@ -1,0 +1,43 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    environment:
+      PORT: "3000"
+      DATA_DIR: /data
+      PASSWORD_LOGIN: ${PASSWORD_LOGIN:-1}
+      INVITE_ONLY: ${INVITE_ONLY:-0}
+      ORIGIN: ${ORIGIN:-}
+      RP_ID: ${RP_ID:-}
+      COACH_DISABLED: ${COACH_DISABLED:-0}
+      COACH_PROVIDER: ${COACH_PROVIDER:-}
+      COACH_API_KEY: ${COACH_API_KEY:-}
+      COACH_MODEL: ${COACH_MODEL:-}
+      COACH_BASE_URL: ${COACH_BASE_URL:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_COMPAT_API_KEY: ${OPENAI_COMPAT_API_KEY:-}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-}
+      INTEGRATIONS_ALLOW_LAN: ${INTEGRATIONS_ALLOW_LAN:-0}
+      VAPID_SUBJECT: ${VAPID_SUBJECT:-mailto:admin@ironvault.local}
+    volumes:
+      - ironvault_data:/data
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    environment:
+      API_UPSTREAM: http://api:3000
+
+volumes:
+  ironvault_data:

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="brand">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="IronVault">
+  <meta name="description" content="IronVault — self-hosted training ledger, smart progression, plate calculator, and workout analytics.">
+  <title>IronVault</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('ironvault_state') || localStorage.getItem('gym_state');
+        var s = raw ? JSON.parse(raw) : null;
+        var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        var th = s && (s.theme === 'light' || s.theme === 'dark') ? s.theme : (s && s.theme === 'system' ? sysDark : 'dark');
+        var de = document.documentElement;
+        de.dataset.theme = th;
+        if (s && s.accent && /^[a-z0-9-]+$/i.test(s.accent) && s.accent !== 'custom') de.dataset.accent = s.accent;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = th === 'light' ? '#f2f2f7' : '#000000';
+        var lang = (s && s.lang) || (navigator.language || 'en').slice(0, 2);
+        de.lang = lang;
+        if (/^(ar|fa)/i.test(lang)) de.dir = 'rtl';
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    html, body { margin: 0; padding: 0; background: #000; color: #f5f5f7; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    html[data-theme="light"], html[data-theme="light"] body { background: #f2f2f7; color: #111114; }
+    .boot-splash { min-height: 100dvh; display: grid; place-items: center; }
+    .boot-mark { display: flex; flex-direction: column; align-items: center; gap: 14px; opacity: .94; }
+    .boot-ring { animation: iv-pulse 1.6s ease-in-out infinite; }
+    @keyframes iv-pulse { 0%, 100% { transform: scale(1); opacity: .92; } 50% { transform: scale(1.04); opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .boot-ring { animation: none; } }
+  </style>
+</head>
+<body>
+  <div id="root">
+    <div class="boot-splash" aria-label="Loading IronVault">
+      <div class="boot-mark">
+        <svg class="boot-ring" width="64" height="64" viewBox="0 0 512 512" fill="none" aria-hidden="true">
+          <rect width="512" height="512" rx="116" fill="#0d0e11"/>
+          <polygon points="256,74 412,165 412,347 256,438 100,347 100,165" fill="#14171c" stroke="#a3e635" stroke-width="22" stroke-linejoin="round"/>
+          <rect x="142" y="242" width="228" height="28" rx="8" fill="#f5f5f7"/>
+          <rect x="154" y="194" width="32" height="124" rx="9" fill="#a3e635"/>
+          <rect x="326" y="194" width="32" height="124" rx="9" fill="#a3e635"/>
+        </svg>
+        <span style="font-weight:700;letter-spacing:-.02em;font-size:15px">IronVault</span>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
